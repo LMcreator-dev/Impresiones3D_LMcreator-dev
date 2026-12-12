@@ -1,4 +1,4 @@
 import { defineConfig } from 'vite';
 
-// This repository is published as a GitHub Pages project site.
-export default defineConfig({ base: '/Impresiones3D_LMcreator-dev/' });
+// Serve the app from the root path used by the local Docker container and QR link.
+export default defineConfig({ base: '/' });

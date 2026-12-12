@@ -1,8 +1,22 @@
 # ATELIER 3D
 
-Web de impresión 3D con tres apartados principales, vistas previas de color, un carrusel de ejemplos y un visor interactivo de modelos.
+Web de impresión 3D con un visor interactivo y un vídeo en Cuadros, una galería de trabajos y enlaces de contacto por WhatsApp.
 
-## Desarrollo local
+## Añadir el cuadro, el vídeo y la foto
+
+Guarda los archivos con estos nombres:
+
+- `public/cuadros/cuadro.stl` para el modelo 3D. El visor abre de frente los cuadros exportados en el plano XZ, con el relieve hacia −Y y la parte superior hacia +Z, como en el STL actual.
+- `public/cuadros/cuadro.mp4` para el vídeo. MP4 con vídeo H.264 ofrece compatibilidad amplia con navegadores.
+- `public/cuadros/foto.jpg` para la miniatura de «La foto». Publica solo una copia reducida, de hasta 240 píxeles por lado, sin metadatos. Guarda la foto original fuera de la carpeta `public`.
+
+Puedes sustituir los archivos con los mismos nombres sin editar el código. Si sirves la carpeta `dist` con Docker, vuelve a generar la compilación tras cambiar los archivos.
+
+Añade una imagen a `src/ejemplos/` para incorporarla automáticamente al carrusel. Los formatos compatibles son PNG, JPG, JPEG, WEBP y AVIF.
+
+El número de WhatsApp se configura en la constante `whatsappNumber` de `src/main.js`.
+
+## Ejecución local y en Docker
 
 Requisitos: Node.js 20.19+ o 22.12+ y npm.
 
@@ -11,35 +25,10 @@ npm install
 npm run dev
 ```
 
-Para generar la versión de publicación:
+Para generar los archivos estáticos que servirá el contenedor:
 
 ```bash
 npm run build
 ```
 
-## Estructura del proyecto
-
-```text
-public/
-  images/       Imágenes principales de Gengar, Mahito y la taza de Monster
-  models/       Modelos STL del visor 3D
-src/
-  ejemplos/     Imágenes adicionales del carrusel
-  main.js       Interacciones, colores y visor 3D
-  products.json Lista y orden de los modelos del visor
-  filament-colors.json Colores disponibles para las vistas previas
-  style.css     Estilos del sitio
-index.html      Estructura de la página
-vite.config.js Configuración de Vite y GitHub Pages
-.github/workflows/pages.yml Publicación automática
-```
-
-## Actualizar contenido
-
-Añade una imagen a `src/ejemplos/` para incorporarla automáticamente al carrusel. Los archivos compatibles son PNG, JPG, JPEG, WEBP y AVIF. Los nombres de archivo no se muestran en la página.
-
-Para añadir un STL al visor, coloca el archivo en `public/models/` y agrega su nombre, ruta, color y orientación en `src/products.json`. El visor muestra los modelos en el orden de esa lista.
-
-Los colores de filamento se mantienen en `src/filament-colors.json`. El número de WhatsApp se configura en `src/main.js`, en la constante `whatsappNumber`.
-
-El sitio se publica en GitHub Pages mediante el flujo de trabajo de `.github/workflows/`.
+El servidor de desarrollo escucha en todas las interfaces (`0.0.0.0`). Puedes abrirlo desde un móvil conectado a la misma red usando la IP del equipo y el puerto del servidor. Vite sirve los recursos desde la raíz para mantener la ruta del enlace QR.
